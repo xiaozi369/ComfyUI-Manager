@@ -2,6 +2,39 @@
 
 ## Unreleased
 
+### A git nodepack that a snapshot lists as disabled is restored as disabled
+
+A snapshot lists each git nodepack with whether it was disabled when the
+snapshot was saved, and a restore did not read that, with `cm-cli
+restore-snapshot` and from the Snapshot Manager alike. A nodepack saved as
+disabled was enabled when it was disabled, left enabled when it was enabled,
+and cloned when it was not installed. It is now left disabled, disabled, and
+not cloned. A nodepack saved at a version of the registry keeps its git clone
+disabled: that clone is restored when the version could not be, as before,
+where the node list of the machine that restores knows the URL of the clone.
+Where a URL has an enabled and a disabled clone installed, a snapshot lists it
+as enabled, with the commit of the enabled clone; it listed the clone it read
+last.
+
+### A disable or an enable does not move a nodepack into a folder that exists
+
+Disabling a nodepack moves its folder into `custom_nodes/.disabled`, and
+enabling moves it back. Where the folder it moves to was already there, as with
+an enabled nodepack and a disabled copy of it, the nodepack was moved inside
+that folder (`.disabled/<name>/<name>`) and reported as disabled. `cm-cli
+disable`, the Disable button, a restore that disables a nodepack, and an enable
+or an install that first disables the enabled version all did so. The disable or
+enable now fails with `Destination already exists: <folder>` and the nodepack
+stays in its folder. An enable or an install that first disables the enabled
+version now looks at its own folder before it does so, and stops when that
+version cannot be disabled, so one that is refused changes nothing. The Disable
+and Enable buttons reported success for a disable or an enable that the Manager
+refused; they now report the failure, and the terminal says why. The Custom
+Nodes Manager shows the reason of a refused enable as well. `cm-cli install`
+printed its `ENABLED` line for an enable that failed; it now prints the error.
+An install that first enables a disabled version stops when that enable fails;
+it went on to switch the version of whatever was in the folder.
+
 ### Both URLs of the default channel are the default channel
 
 The default channel is served at
