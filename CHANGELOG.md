@@ -2,6 +2,106 @@
 
 ## Unreleased
 
+### An install without a version enables a disabled registry nodepack, and an enable request fails for one the registry data does not list
+
+An install without a version did not see a registry nodepack that was
+disabled: with the nodepack disabled at 1.0.0 and the registry at 2.0.0,
+`cm-cli install <id>` installed 2.0.0. It now enables 1.0.0, with no download
+(#3469, #3528). Where the folder of the newest disabled version is gone, it
+enables the newest version whose folder is there.
+
+A request to enable a disabled nodepack that the registry data does not list
+was answered with success, and nothing was enabled. It is now answered with
+400 and `Specified inactive node not exists: <id>`. The Custom Nodes Manager
+shows such a nodepack as not installed and has no **Enable** for it, so the
+page does not send this request.
+
+### An install from a Git URL installs the dependencies when Windows cannot read `requirements.txt`
+
+An install of a nodepack from a Git URL (**Install via Git URL**,
+`cm-cli install <URL>`, `cm-cli install-deps`) read its `requirements.txt` in
+the encoding of the locale, which on Windows is the ANSI code page. A UTF-8
+file with a Chinese or Korean comment failed with `UnicodeDecodeError`, and
+the nodepack was cloned without its dependencies (#3520). When the locale
+cannot read the file, the install now reads it in the encoding that `chardet`
+names, if every line is printable ASCII outside its comment. Otherwise, as
+for a file that is not text or a requirement with a non-ASCII path, it fails
+with the same error as before. Such a failure no longer installs the lines in
+front of the byte it fails on.
+
+### A nodepack that only the registry lists shows Update when the registry has a newer version
+
+A nodepack that is in the registry and not in the node list never showed
+**Update** in the Custom Nodes Manager, and the Update filter did not list it,
+even when the registry had a newer version (#3220, #3261). The row showed
+**Try update**, which did update it, but nothing said that an update was
+there. The row of an enabled nodepack of this kind now shows **Update**, and
+the Update filter lists it. A nodepack installed as nightly gets no **Update**
+this way, as for a nodepack of the node list. When such a nodepack failed to
+import and has a newer version, its row shows **Update** in place of
+`IMPORT FAILED ↗` and **Try fix**, as the row of a nodepack of the node list
+already did. The Import Failed filter still lists it.
+
+### The log file has no color codes of the console
+
+The Manager writes what ComfyUI prints to the console and to the log file,
+`comfyui.log` in the user directory. The color codes of the console, such as
+`ESC[32m`, went into the file as well, where an editor or `grep` shows them as
+text (#3315). They are now left out of the file, and the console keeps its
+colors. To keep them in the file as before, set
+`strip_ansi_file_logging = false` in `config.ini`.
+
+### The Node Usage Analyzer counts the nodes inside subgraphs, and Uninstall Selected uninstalls
+
+The Node Usage Analyzer counted only the nodes at the top of a workflow, not
+those inside a subgraph, and left out a workflow that had a `null` node. A
+nodepack that was used only there showed 0 workflows and was offered for
+uninstall. The nodes of every subgraph are now counted, and a workflow with
+a malformed node is counted without that node (#3285). A node whose `cnr_id`
+is not text stopped the whole count with
+`TypeError: cnrId.toLowerCase is not a function`. Such a `cnr_id` is now left
+out.
+
+**Uninstall Selected** uninstalled nothing. The page said to restart ComfyUI,
+and the uninstalls ran at the next Update All, where a nodepack that only the
+registry lists failed with `An error occurred while uninstalling 'None'.` The
+uninstalls now run at once. When the queue cannot be started, the page says
+`Couldn't start the uninstall queue (HTTP <status>). Nothing was
+uninstalled.`, and the uninstalls still run at the next Update All, as
+before.
+
+### The PyTorch restore after a nodepack installs the builds that were installed before
+
+When a nodepack changed torch or torchvision and the torch from before had
+no local label, Manager installed the newest releases, and through uv
+nothing. For a torch with a label it installed the versions of a table that
+ends at 2.7.0, or the newest nightly build. A nodepack that removed torch,
+or removed torchvision and left torch as it was, ended the restore with
+`Failed to restore PyTorch`.
+
+Now Manager installs each of torch, torchvision and torchaudio that is not
+the build it was before as that build, such as `torch===2.14.0+cu130` from
+`https://download.pytorch.org/whl/cu130`. A torchvision or torchaudio whose
+build cannot be had is replaced by one that fits that torch. A package that
+this torch requires is installed again with it when another package wrote
+over one of its files, as a torch of another CUDA version does with the
+CUDA libraries. A last command resolves torch with torchvision and
+torchaudio: what fits that torch stays, what does not is replaced, and a
+dependency that the nodepack removed comes back.
+
+Then Manager checks in a separate process that torch, torchvision and
+torchaudio work. For a torch that does not, the packages it requires that
+lack a file are installed again. A torchvision or torchaudio that does not
+is installed again from torch's index. What still does not work is named in
+an ERROR line. When the torch from before cannot be had, Manager restores
+by its version table as before; the table now goes up to 2.15.0. With uv,
+the command that installs torch, or a changed torchvision or torchaudio, at
+its build is sent only in a form that a dry run resolved, and once more
+when it fails while it installs. For safety the restore does not start when
+the disk has less free space than it can take: twice the size of what it
+installs again with pip, one and a half times with uv. pip runs without its
+cache during the restore, so that it holds each wheel once.
+
 ### cm-cli reinstall keeps the version that is installed
 
 `cm-cli reinstall <nodepack>` without a version removed the nodepack and

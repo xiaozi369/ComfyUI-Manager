@@ -51,7 +51,7 @@ def print(*objects, sep=" ", end="\n", file=None, style=None):
     console.print(*objects, sep=sep, end=end, style=style, highlight=style is None, markup=False, emoji=False, soft_wrap=True)
 
 
-version_code = [3, 43, 3]
+version_code = [3, 44]
 version_str = f"V{version_code[0]}.{version_code[1]}" + (f'.{version_code[2]}' if len(version_code) > 2 else '')
 
 
@@ -647,6 +647,12 @@ class UnifiedManager:
         for folder in folders:
             self.invalid_installations.pop(folder, None)
 
+    def forget_gone_disabled_versions_if_one_is_left(self, node_id):
+        disabled = self.cnr_inactive_nodes.get(node_id, {})
+        gone = [x for x in disabled.values() if not os.path.exists(x)]
+        if len(gone) < len(disabled):
+            self.forget_folders(gone)
+
     def move_invalid_installation(self, from_path, to_path, enabled):
         x = self.invalid_installations.pop(from_path, None)
         if x is not None:
@@ -707,8 +713,12 @@ class UnifiedManager:
         elif node_id in self.unknown_inactive_nodes:
             return True
 
+        # cnr_inactive_nodes holds a version -> path dict; comparing the dict
+        # to version_spec (None here) is always False, so a disabled CNR pack
+        # looked active and enable never restored it. Any non-nightly inactive
+        # version counts, mirroring the explicit "cnr" branch above.
         target = self.cnr_inactive_nodes.get(node_id, None)
-        if target is not None and target == version_spec:
+        if target and any(ver != 'nightly' for ver in target.keys()):
             return True
 
         return False
@@ -1073,7 +1083,7 @@ class UnifiedManager:
 
         if version_spec is None:
             version_spec = self.resolve_unspecified_version(node_id, guess_mode='inactive')
-            if version is None:
+            if version_spec is None and not self.is_enabled(node_id):
                 return result.fail(f'Specified inactive node not exists: {node_id}')
 
         if self.is_enabled(node_id, version_spec):
@@ -1524,6 +1534,8 @@ class UnifiedManager:
 
         repo_url = None
         if version_spec is None:
+            if node_id in self.cnr_map:
+                self.forget_gone_disabled_versions_if_one_is_left(node_id)
             if self.is_enabled(node_id):
                 return ManagedResult('skip')
             elif self.is_disabled(node_id):
@@ -2351,11 +2363,10 @@ def execute_install_script(url, repo_path, lazy_mode=False, instant_execution=Fa
         if os.path.exists(requirements_path) and not no_deps:
             print("Install: pip packages")
             pip_fixer = manager_util.PIPFixer(manager_util.get_installed_packages(), comfy_path, manager_files_path if manager_migration.has_system_user_api() else None)
-            with open(requirements_path, "r") as requirements_file:
-                for line in requirements_file:
-                    install_args = manager_util.pip_install_args(line, cm_global.pip_overrides)
-                    if install_args:
-                        try_install_script(url, repo_path, manager_util.make_pip_cmd(["install", *install_args]), instant_execution=instant_execution)
+            for line in manager_util.read_requirements_lines(requirements_path):
+                install_args = manager_util.pip_install_args(line, cm_global.pip_overrides)
+                if install_args:
+                    try_install_script(url, repo_path, manager_util.make_pip_cmd(["install", *install_args]), instant_execution=instant_execution)
             pip_fixer.fix_broken()
 
         if os.path.exists(install_script_path):
@@ -3295,8 +3306,8 @@ async def get_unified_total_nodes(channel, mode, regsitry_cache_mode='cache'):
             if cnr_id in unified_manager.active_nodes:
                 # installed
                 state = 'enabled'
-                updatable = unified_manager.is_updatable(cnr_id)
                 active_version = unified_manager.active_nodes[cnr['id']][0]
+                updatable = active_version != 'nightly' and unified_manager.is_updatable(cnr_id)
                 ver = active_version
 
                 if cm_global.try_call(api="cm.is_import_failed_extension", name=unified_manager.active_nodes[cnr_id][1]):
@@ -3319,6 +3330,8 @@ async def get_unified_total_nodes(channel, mode, regsitry_cache_mode='cache'):
             item = dict(author=author, title=title, reference=reference, repository=repository, install_type=install_type,
                         description=description, state=state, updatable=updatable, version=ver)
 
+            item['update-state'] = 'true' if updatable else 'false'
+            
             if active_version:
                 item['active_version'] = active_version
 

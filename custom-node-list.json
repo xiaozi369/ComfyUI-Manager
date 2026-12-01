@@ -57120,13 +57120,13 @@
         },
         {
             "author": "alphaziod",
-            "title": "saya-comfy-couple-plus",
-            "reference": "https://github.com/alphaziod/saya-comfy-couple-plus",
+            "title": "Saya Couple",
+            "reference": "https://github.com/alphaziod/saya-studio-x-couple",
             "files": [
-                "https://github.com/alphaziod/saya-comfy-couple-plus"
+                "https://github.com/alphaziod/saya-studio-x-couple"
             ],
             "install_type": "git-clone",
-            "description": "Saya Comfy Couple+ is a modified Comfy Couple node for ComfyUI made for cleaner solo, duo, and dual-character workflows with better control over prompts, masks, and IPAdapter routing."
+            "description": "Separate MAIN scene / ACTION / P1 / P2 prompts for each character, in couple or solo mode, with no changes to the ComfyUI core."
         },
         {
             "author": "andreyvagner74-art",
@@ -61903,6 +61903,28 @@
             "description": "Generate Wan videos and retrieve task results. Requires an Ace Data Cloud API key. Generation is metered."
         },
         {
+            "author": "AceDataCloud",
+            "title": "ACE Music",
+            "id": "ace-acemusic",
+            "reference": "https://github.com/AceDataCloud/ACEMusicComfyUI",
+            "files": [
+                "https://github.com/AceDataCloud/ACEMusicComfyUI"
+            ],
+            "install_type": "git-clone",
+            "description": "Generate ACE Music songs and lyrics, import reference assets, and retrieve results by task ID. Requires an Ace Data Cloud API key. Generation and reference imports are metered."
+        },
+        {
+            "author": "AceDataCloud",
+            "title": "GPT Image",
+            "id": "gpt-image",
+            "reference": "https://github.com/AceDataCloud/GPTImageComfyUI",
+            "files": [
+                "https://github.com/AceDataCloud/GPTImageComfyUI"
+            ],
+            "install_type": "git-clone",
+            "description": "Generate and edit images with GPT Image, retrieve task results, and load the resulting images in ComfyUI. Requires an Ace Data Cloud API key. Generation and editing are metered."
+        },
+        {
             "author": "NotUsingGithub",
             "title": "Wan27",
             "reference": "https://github.com/NotUsingGithub/ComfyUI-Wan27",
@@ -62787,6 +62809,26 @@
             ],
             "install_type": "git-clone",
             "description": "Find misspelled text in photos and AI-generated images with Gemini, then use an image-editing workflow to fix localized text and review spelling and style. Includes check-only and SenseNova U1.6 examples."
+        },
+        {
+            "author": "Raykosan (RaykoStudio)",
+            "title": "ComfyUI-RS_WorkspaceManager",
+            "reference": "https://github.com/Raykosan/ComfyUI-RS_WorkspaceManager",
+            "files": [
+                "https://github.com/Raykosan/ComfyUI-RS_WorkspaceManager"
+            ],
+            "install_type": "git-clone",
+            "description": "Workflow Preset Manager and Interface Settings Backup for ComfyUI."
+        },
+        {
+            "author": "assetfeed",
+            "title": "AssetFeed",
+            "reference": "https://github.com/assetfeed/comfyui-assetfeed",
+            "files": [
+                "https://github.com/assetfeed/comfyui-assetfeed"
+            ],
+            "install_type": "git-clone",
+            "description": "Nodes for the AssetFeed API: AssetFeed OCR reads the text in an image, and AssetFeed AI Text Check estimates the AI-written share of an English text. Needs an ASSETFEED_API_KEY environment variable; images and text are sent to api.assetfeed.com; data handling is in the README."
         },
         {
             "author": "ntdviet",
