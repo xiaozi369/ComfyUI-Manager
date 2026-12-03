@@ -2,6 +2,75 @@
 
 ## Unreleased
 
+### aria2 does not download a file that is already there
+
+With aria2 as the downloader, an install of a model whose file was already in
+its folder downloaded the model once more. aria2 saved the download next to
+the file under another name (`<name>.1.<ext>`), and the install was reported
+as done. Nothing is downloaded now and the file that is there is kept, as
+with an install without aria2. A part of a file that aria2 keeps a control
+file for (`<name>.aria2`) is still continued.
+
+### An aria2 on the same machine can be the downloader
+
+With aria2 as the downloader, the Manager asks aria2 to save a file into
+`/models/...` or `/custom_nodes`, which is where the container of
+`docs/en/use_aria2.md` sees the folders of ComfyUI. An aria2 that runs on the
+same machine without a container cannot write there, and its downloads failed
+(#2999). With `COMFYUI_MANAGER_ARIA2_SAME_PATHS=true` the Manager gives aria2
+each folder as ComfyUI sees it. Without the variable nothing changes.
+
+### A download through aria2 that fails is reported as failed
+
+With `COMFYUI_MANAGER_ARIA2_SERVER` set, the Manager did not look at what
+aria2 did with a download. A model was reported as installed when aria2 had
+failed the download, or had saved the file in a folder that ComfyUI does not
+read. A download that aria2 had queued behind others was not waited for: a
+model was reported as installed before its file was there, and the install of
+a registry nodepack failed with `Failed to extract archive`. An install now
+waits for a download that aria2 has queued, and fails with the error of aria2
+when aria2 fails the download, or when the download is paused or removed in
+aria2 before it is complete. It also fails when the file is not where
+ComfyUI reads it, as when aria2 does not see the ComfyUI folder as `/`
+(`docs/en/use_aria2.md`): the terminal names the folder that aria2 wrote to.
+When the download of the archive of a registry nodepack fails, the part that
+was downloaded and the control file of aria2 no longer stay in `custom_nodes`.
+
+### A nodepack that two node mappings name shows all its nodes, and the list is drawn
+
+Two node mappings can name one nodepack, one by its id or git URL and one by
+its `title_aux`. In the Custom Nodes Manager the second mapping replaced the
+nodes of the first. When another nodepack had a node of the first mapping,
+the page failed with `TypeError: Cannot read properties of undefined (reading
+'conflicts')` and drew no list (#2502). A node that both mappings name showed
+a conflict with no other nodepack, or each other nodepack twice. The Nodes
+column and the node list of such a nodepack now have the nodes of both
+mappings, and each conflict names each other nodepack once. A row can
+therefore list more nodes than before.
+
+### The Model Manager finds a model in a subfolder of an extra model path
+
+A model whose folder in the list has a subfolder, such as `checkpoints/SD1.5`,
+was shown as not installed when its file was in that subfolder of a folder
+that `extra_model_paths.yaml` adds (#1844). The Model Manager now also asks
+ComfyUI where the file is. ComfyUI looks in every folder it has for the first
+part of the path, the extra ones included, so the model is shown as installed.
+A model that was shown as installed before still is.
+
+### A conflict in the Custom Nodes Manager counts only enabled nodepacks
+
+The Nodes column of the Custom Nodes Manager counted a conflict for every
+node name that another nodepack in the list also has, whether that nodepack
+is installed or not. An enabled nodepack showed `N conflicts` for nodepacks
+that are disabled or not installed, which ComfyUI does not load (#3092,
+#3273). A conflict now counts only another enabled nodepack. An enabled
+nodepack shows `N conflicts`, and its node list says
+`Conflict with enabled packs`. A disabled or not installed nodepack shows
+`N potential conflicts` for the enabled nodepacks it would conflict with, and
+its node list says `Potential conflict if installed/enabled with`. In the
+Nodes column `N potential conflicts` takes two lines. Two nodepacks that are
+both not enabled show nothing for each other.
+
 ### An install without a version enables a disabled registry nodepack, and an enable request fails for one the registry data does not list
 
 An install without a version did not see a registry nodepack that was
