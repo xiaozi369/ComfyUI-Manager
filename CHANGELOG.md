@@ -2,6 +2,64 @@
 
 ## Unreleased
 
+### The log file keeps the traceback of `logging.exception`
+
+A record logged with its exception, by `logging.exception` or
+`exc_info=True`, reached the log file, `comfyui.log` in the user directory,
+as its message alone: `Failed to prepare ...: [Errno 13] Permission denied`,
+with no traceback and no file or line that raised it, while the console
+showed the traceback. The log file now has the traceback after the message,
+and the stack of a record logged with `stack_info=True`, as a `Formatter`
+writes them.
+
+### `cm-cli deps-in-workflow` names the nodepack that the workflow records
+
+For a node type that several nodepacks register, such as `SDXLPromptStyler`,
+`cm-cli deps-in-workflow` named the first of them in
+`extension-node-map.json`, whatever the workflow said, so the dependencies
+file could install another nodepack than the one the workflow was made with
+(#2666).
+
+A node of a workflow has the registry id of its nodepack as `cnr_id`, or its
+GitHub repository as `aux_id`. Of the nodepacks that register the type, the
+one with that repository is named now, by `cnr_id` first. Two nodes of one
+type that record two nodepacks give both. A node that records neither, or a
+nodepack that does not register the type, is the first nodepack as before. A
+`cnr_id` is looked up in the list of the registry that the command has, which
+with `--mode cache` is the cache of the Manager.
+
+### Install via Git URL takes an SSH or token URL
+
+Installing a nodepack by a git URL read the part after the last `@` as a commit,
+so the user of `git@github.com:owner/repo.git`, `ssh://git@host/owner/repo.git`
+or `https://user:token@host/owner/repo.git` was read as one. The install cloned
+`git`, `ssh://git` or `https://user:token`, into a folder of that name, and
+failed. Only an `@` in the path, as in `https://github.com/owner/repo@<commit>`,
+names a commit now, also after such a URL.
+
+A URL is taken for a GitHub repository by its host. A URL of another host
+with the word `github` in its user or its path, such as
+`https://gitlab.example.com/owner/github-tools.git`, was cloned from
+`https://github.com/owner/github-tools`.
+
+The user and the password of an `http` or `https` URL are given to git apart
+from the URL, for the host of that URL only, and the repository is cloned from
+the URL without them. A clone from the URL with them keeps them in the URL of
+`origin`, from where a snapshot takes them, and in the URL of a submodule with
+a relative URL, and the install and git print them. A credential helper of the
+user is not asked for them and is not given them. An update of such a nodepack
+asks the credential helper of git. A GitHub URL with a user and a token is
+cloned without them, as before: a token of GitHub is for the credential helper
+of git. A user without a password is the user that git asks the credential
+helper for. git reads this from its environment since 2.31, and an older git
+clones without the user and the password. A clone that a snapshot restores is
+made as before.
+
+On Windows an install of `<url>@<commit>` ended at the tip of the default
+branch, also for a commit that the repository does not have: the helper script
+that clones there was not given the commit. It is given the commit, checks it
+out and brings the submodules to it.
+
 ### An install by a git URL clones the repository, also one that the registry lists
 
 `cm-cli install <url>` and **Install via Git URL** did not clone a repository
