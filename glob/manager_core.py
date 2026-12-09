@@ -51,7 +51,7 @@ def print(*objects, sep=" ", end="\n", file=None, style=None):
     console.print(*objects, sep=sep, end=end, style=style, highlight=style is None, markup=False, emoji=False, soft_wrap=True)
 
 
-version_code = [3, 44]
+version_code = [3, 45]
 version_str = f"V{version_code[0]}.{version_code[1]}" + (f'.{version_code[2]}' if len(version_code) > 2 else '')
 
 
@@ -1609,15 +1609,14 @@ class UnifiedManager:
 
     async def get_git_install_url(self, node_id, version_spec, channel, mode):
         custom_nodes = await self.get_custom_nodes(channel, mode)
-        node = custom_nodes.get(node_id)
-        if node is not None:
-            repo_url = node['files'][0] if version_spec == 'unknown' else node['repository']
-            if repo_url:
-                return repo_url
-        if version_spec == 'nightly':
-            cnr = self.cnr_map.get(node_id)
-            if cnr is not None and cnr.get('repository'):
-                return cnr['repository']
+        cnr = self.cnr_map.get(node_id) if version_spec == 'nightly' else None
+        # An entry of the default channel with the name of a registry nodepack can be of another repository. A channel such as `forked` lists its fork under that name.
+        if cnr is None or normalize_channel(channel) not in (None, DEFAULT_CHANNEL):
+            node = custom_nodes.get(node_id)
+            if node is not None:
+                return node['files'][0] if version_spec == 'unknown' else node['repository']
+        if cnr is not None and cnr.get('repository'):
+            return cnr['repository']
         raise LookupError(f"Node '{node_id}@{version_spec}' not found in [{channel}, {mode}]")
 
     def _git_install_path(self, node_id):
@@ -1871,15 +1870,14 @@ def add_installed_pack(res, entry):
         res[name] = pack
 
 
-def get_installed_node_packs():
-    res = {}
-
+def installed_pack_entries():
     for x in get_custom_nodes_paths():
         for y in os.listdir(x):
             if y == '__pycache__' or y == '.disabled':
                 continue
 
-            add_installed_pack(res, installed_pack_entry(os.path.join(x, y), not y.endswith('.disabled')))
+            fullpath = os.path.join(x, y)
+            yield fullpath, installed_pack_entry(fullpath, not y.endswith('.disabled'))
 
         disabled_dirs = os.path.join(x, '.disabled')
         if os.path.exists(disabled_dirs):
@@ -1887,7 +1885,15 @@ def get_installed_node_packs():
                 if y == '__pycache__':
                     continue
 
-                add_installed_pack(res, installed_pack_entry(os.path.join(disabled_dirs, y), False))
+                fullpath = os.path.join(disabled_dirs, y)
+                yield fullpath, installed_pack_entry(fullpath, False)
+
+
+def get_installed_node_packs():
+    res = {}
+
+    for _, entry in installed_pack_entries():
+        add_installed_pack(res, entry)
 
     return res
 

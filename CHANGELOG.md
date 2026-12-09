@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+### The nightly of a registry nodepack is cloned from the repository of the registry
+
+A channel entry of a repository that the registry does not list is known by
+the name of its repository. When that name is the id of a registry nodepack
+of another repository, a nightly install of the id on the default channel
+took the channel entry: `cm-cli install <id>@nightly` cloned the other
+repository as the nodepack, and **Custom Nodes Manager** cloned it or the
+repository of the registry, depending on whether its list had been loaded. The
+nightly of a registry nodepack is now cloned from the repository that the
+registry gives for it, on both paths. A nightly install that **Custom Nodes
+Manager** queued is cloned from the repository that its request found, also
+when the registry gives another one by the time the queue runs. A registry
+nodepack that has no repository has no nightly, also when a channel entry has
+its name. On another channel, such as `forked`, the entry of that channel with
+the name is used as before, and so is the lookup of an `unknown` install.
+
 ### A nightly install is checked by the repository that the Manager finds
 
 Choosing `nightly` in **Custom Nodes Manager** for a nodepack of the registry
@@ -17,6 +33,20 @@ nodepack in the channel or in the registry. The check now takes the
 repository that the Manager finds when the request arrives, whatever the
 request says. A request for a channel that is not allowed is refused with the
 reason of the channel.
+
+### A failed install that installed nothing no longer leaves its row at Restart Required
+
+In **Custom Nodes Manager** every task that ended marked its row `Restart
+Required`, and the end of the queue showed the Restart button and `To apply
+the installed/updated/disabled/enabled custom node, please restart ComfyUI.`
+So an install whose clone failed asked for a restart with nothing installed.
+The server now tells the page for each task, and again at the end of the
+queue, whether a restart is needed. An install or a disable that failed and
+left the installed nodepacks as they were needs none: the row goes back to
+its button, and the Restart button is shown only when a task of the queue
+needs it. Every other task asks for a restart as before, also a failed fix,
+uninstall, update or reinstall, which can have changed what the list of
+installed nodepacks does not show.
 
 ### The log file keeps the traceback of `logging.exception`
 
@@ -179,17 +209,23 @@ ComfyUI reads it, as when aria2 does not see the ComfyUI folder as `/`
 When the download of the archive of a registry nodepack fails, the part that
 was downloaded and the control file of aria2 no longer stay in `custom_nodes`.
 
-### A nodepack that two node mappings name shows all its nodes, and the list is drawn
+### The list of the Custom Nodes Manager is drawn when two node mappings name one nodepack, and a nodepack lists its own nodes
 
-Two node mappings can name one nodepack, one by its id or git URL and one by
-its `title_aux`. In the Custom Nodes Manager the second mapping replaced the
-nodes of the first. When another nodepack had a node of the first mapping,
-the page failed with `TypeError: Cannot read properties of undefined (reading
-'conflicts')` and drew no list (#2502). A node that both mappings name showed
-a conflict with no other nodepack, or each other nodepack twice. The Nodes
-column and the node list of such a nodepack now have the nodes of both
-mappings, and each conflict names each other nodepack once. A row can
-therefore list more nodes than before.
+A node mapping is put on a nodepack by its id or the URL of its repository,
+and also when the last part of its git URL or its `title_aux` is the name of
+the nodepack. So two node mappings can name one nodepack. In the Custom Nodes
+Manager the second mapping replaced the nodes of the first. When another
+nodepack had a node of the first mapping, the page failed with `TypeError:
+Cannot read properties of undefined (reading 'conflicts')` and drew no list
+(#2502). A node that both mappings name showed a conflict with no other
+nodepack, or each other nodepack twice. The list is now drawn, and each
+conflict names each other nodepack once.
+
+A nodepack that has nodes in a mapping of its own, by its id or by the URL of
+its repository, lists the nodes of those mappings. A mapping that only names
+it, by the last part of a git URL of another repository or by `title_aux`,
+is left out for it. A nodepack without nodes of its own lists the nodes of
+the mappings that name it.
 
 ### The Model Manager finds a model in a subfolder of an extra model path
 
