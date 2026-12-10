@@ -2,6 +2,49 @@
 
 ## Unreleased
 
+### The Restart button restarts also when an extension translates its label
+
+The Restart button of the Manager menu restarted ComfyUI only when its label
+read `Restart`. When an extension translated the label, a click asked the
+queue to stop instead and showed "Remaining tasks will stop after completing
+the current task.", and ComfyUI kept running. The button now restarts or stops
+by whether the queue is running, whatever its label says.
+
+### A Manager dialog is drawn with a custom theme
+
+A custom theme of ComfyUI has an id that its author writes, such as
+`Dark (Better)`. **Custom Nodes Manager**, **Model Manager** and **Node Usage
+Analyzer** put that id into a class name of the dialog, and a browser refuses
+a class name that holds a space: with such a theme the dialog stayed at its
+loading message and showed no rows. The dialogs also took their light look
+only for the theme with the id `light`, so a custom light theme got the dark
+grid and the link colors that are meant for a dark background.
+
+A dialog now takes its look from the theme itself: light for the built-in
+light theme and for a custom theme that declares `light_theme`, dark for every
+other theme. The id of a theme is no longer used as a class name.
+
+### An install by git URL is cloned into the folder of the whole repository name
+
+**Install via Git URL** and `cm-cli install <git url>` named the folder of the
+clone after the repository name up to its last dot: `ComfyUI-Qwen3.5-VL` was
+cloned into `custom_nodes/ComfyUI-Qwen3`, while an install of the same
+nodepack from **Custom Nodes Manager** clones it into `ComfyUI-Qwen3.5-VL`. A
+URL that ends in `.git` was not affected. When the list had been loaded before
+the install by URL, an install of the nodepack from it cloned the repository a
+second time. The clone is now in the folder of the whole name, as from the
+list. A repository that an earlier install by URL cloned into the shorter
+folder stays there and is still recognised as installed: an install of its URL
+again is refused with `Already exists:` and that folder, as before.
+
+### Uninstall deletes a registry or nightly nodepack on Windows
+
+On Windows, uninstalling a registry or nightly nodepack that is a git clone
+failed with `[WinError 5] Access is denied` on a file under
+`.git\objects\pack`, which git makes read-only. The deletion scheduled for the
+restart failed the same way, so the nodepack stayed installed. Both now clear
+the read-only attribute of what Windows refuses to delete and delete it again.
+
 ### The nightly of a registry nodepack is cloned from the repository of the registry
 
 A channel entry of a repository that the registry does not list is known by
