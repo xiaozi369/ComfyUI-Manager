@@ -2,6 +2,57 @@
 
 ## Unreleased
 
+### A click whose request gets no answer says that ComfyUI does not answer
+
+When a request of a click got no answer, for example because ComfyUI was
+stopped, the page showed nothing. **IMPORT FAILED** of a row, **Install**,
+**Disable** and the other actions of a row and of a selection, **Install** of
+a model, **Uninstall** of the Node Usage Analyzer, **Install via Git URL**,
+**Install PIP packages**, **Update ComfyUI**, **Update All**, **Switch
+ComfyUI**, **Share** and **Save** of the component builder said nothing.
+**Install** of a registry nodepack left the Custom Nodes Manager loading, an
+action whose request failed after its first one left its button loading,
+**Update ComfyUI** and **Update All** left the buttons of the menu disabled,
+and **Switch ComfyUI** stayed grey. Each now shows one and the same message,
+**No connection to ComfyUI**: ComfyUI does not answer, so this cannot be done
+now. The message asks to check that ComfyUI is running and has the error of
+the browser as its reason. An action on rows that goes to the queue, such as
+**Disable**, and **Install** of a model also say `No connection to ComfyUI` in
+the red line under their list. The list and the buttons are usable again.
+
+### A failed update gives back the local changes of a nodepack
+
+An update of a git nodepack, and an update of ComfyUI that pulls its branch,
+stashes the changes of the tracked files before it pulls. An update of ComfyUI
+to a stable version checks out a tag without a stash and is not part of this.
+When the update then failed, the changes stayed in the stash: the files were
+the committed ones again, the update said only that it failed, and nothing
+named the stash. A failed update now gives the changes back: the files are as
+they were before the update, at the commit the nodepack was at, a change that
+was staged is staged again, and no stash of the Manager is left. This holds
+when the update fails before the pull, in the pull, and after it, when the
+pull is undone because the submodules cannot be updated. A clone on a detached
+commit is moved to its default branch before the pull; when its update then
+fails it stays on that branch, and the changes are given back there. On
+Windows the pull runs in a helper process: when the branch of the nodepack is
+not on its remote, the helper ends without an error and the changes stay in
+the stash, as before. A stash that the user made stays where it is. An update
+that succeeds leaves the changes in the stash, as before, and the failure that
+is shown is the same as before.
+
+A pull that stopped halfway left the nodepack between two commits: files of
+the new commit on disk while the commit was the old one, also in a nodepack
+without local changes. The tracked files are now the committed ones again, and
+the files that the new commit adds are removed, with the folders that this
+empties, except files that the `.gitignore` of the nodepack names. A file of
+the user that git does not track stays, unless the new commit has a file of
+the same name: the pull replaces such a file, as before.
+
+When the changes cannot be given back, because the nodepack is no longer at
+the commit that they were made on, they stay in the stash, the files are the
+committed ones without conflict markers, and the terminal log says `The local
+changes are in the git stash of '<path>'`.
+
 ### `cm-cli update` prints a failure on lines of its own
 
 The line `Updating: <name>` had no line end, so the next line ran into it, as
