@@ -53443,7 +53443,7 @@
                 "https://github.com/wiltodelta/ComfyUI-remove-ai-watermarks"
             ],
             "install_type": "git-clone",
-            "description": "Remove visible and invisible AI watermarks (Gemini / Nano Banana, ChatGPT, Stable Diffusion) and erase regions, inside ComfyUI."
+            "description": "Remove visible and invisible AI watermarks (Gemini / Nano Banana, ChatGPT, Stable Diffusion), erase regions, and run a 61 MB CPU-only AI image detector and 10-provider generator classifier inside ComfyUI."
         },
         {
             "author": "shommey",
@@ -62985,6 +62985,38 @@
             ],
             "install_type": "git-clone",
             "description": "SnapRef: a reference adapter for Anima. Give Anima one picture of a character and write only the scene."
+        },
+        {
+            "author": "femanzo",
+            "title": "ComfyUI User Profiles",
+            "id": "comfyui-user-profiles",
+            "reference": "https://github.com/femanzo/comfyui-user-profiles",
+            "files": [
+                "https://github.com/femanzo/comfyui-user-profiles"
+            ],
+            "install_type": "git-clone",
+            "description": "Private profiles with their own input and output folders. Files of password-protected profiles are encrypted (AES-256-GCM) while the profile is locked, with a lock screen, automatic locking and crash recovery."
+        },
+        {
+            "author": "LatrixLabs",
+            "title": "ComfyUI-ObsSplat",
+            "id": "comfyui-obssplat",
+            "reference": "https://github.com/latrixlabs/ComfyUI-ObsSplat",
+            "files": [
+                "https://github.com/latrixlabs/ComfyUI-ObsSplat"
+            ],
+            "install_type": "git-clone",
+            "description": "Continuous space-time video super-resolution nodes for ObsSplat (20.21M params): simultaneous 2x/4x/6x/8x upscaling and 1x-8x frame interpolation, VRAM-aware auto-tiling, ROI zoom, LoRA adapters, and Linux/Windows support."
+        },
+        {
+            "author": "expen",
+            "title": "ComfyUI-Expen",
+            "reference": "https://github.com/expen7766-art/ComfyUI-Expen",
+            "files": [
+                "https://github.com/expen7766-art/ComfyUI-Expen"
+            ],
+            "install_type": "git-clone",
+            "description": "Quality-of-life workflow tools for ComfyUI: Run Button, Open Folder, Clear Previews, Revert to Saved, plus tile helpers for tiled upscaling."
         },
         {
             "author": "ntdviet",
