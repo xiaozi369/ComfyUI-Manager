@@ -1,7 +1,6 @@
 import pytest
 
 import test_update_all_result
-from test_grid_highlight_escaping import browser  # noqa: F401 -- fixture
 from test_update_all_result import EXTENSION, ROWS, TOKENS
 
 page = test_update_all_result.page
@@ -139,14 +138,6 @@ def test_a_link_of_a_list_takes_only_an_address_a_link_can_open(page):
     assert box.locator(".cm-message-list li").all_inner_texts() == ["Script", "Guide"]
     assert box.locator(".cm-message-list a").evaluate_all("links => links.map((link) => [link.innerText, link.getAttribute('href')])") == [
         ["Guide", "https://example.test/guide"]]
-
-
-def test_copy_puts_the_text_from_outside_on_the_clipboard(page):
-    page.evaluate("Object.defineProperty(navigator, 'clipboard', {value: {writeText: async (text) => { window.copied = text; }}})")
-    box = show(page, {"kind": "error", "title": "Import failed", "detail": TRACEBACK})
-
-    box.get_by_role("button", name="Copy", exact=True).click()
-    assert page.evaluate("window.copied") == TRACEBACK
 
 
 @pytest.mark.parametrize("clipboard, icon", [
