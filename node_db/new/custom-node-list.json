@@ -1,6 +1,180 @@
 {
     "custom_nodes": [
         {
+            "author": "mskiller",
+            "title": "Ziggart Nodes",
+            "id": "ziggart-nodes",
+            "reference": "https://github.com/mskiller/Ziggart-Nodes",
+            "files": [
+                "https://github.com/mskiller/Ziggart-Nodes"
+            ],
+            "install_type": "git-clone",
+            "description": "78 custom nodes for ComfyUI: Local GGUF, Zero-Install Portable Magnitude SSD-Tiered MoE & OpenAI-Compatible VLMs (27 Krea2 templates, streaming Review & Free Chat Gate, Batch Folder Captioner), high-speed 700MB+ YAML/TXT Wildcards & Krea2 Prompt Director, Self-Healing Detailer, BEN/BEN2/BEN3 Background Removal, WeVisOne-VL Detector, Direct3D-V3 & 3D VRM Avatar/Mocap Studio, and Unlimited-SVG Vectorization."
+        },
+        {
+            "author": "FastGPU",
+            "title": "GPU Rent Cost",
+            "id": "gpu-rent-cost",
+            "reference": "https://github.com/founden-bot/ComfyUI-GPU-Rent-Cost",
+            "files": [
+                "https://github.com/founden-bot/ComfyUI-GPU-Rent-Cost"
+            ],
+            "install_type": "git-clone",
+            "description": "Shows what a batch of video clips (Wan 2.2, LTX 2.5), images (Z-Image Turbo) or LoRA training steps costs on each rented cloud GPU at today's prices, and how long it takes. Enter the time of your own last run to fit it to your workflow. No API key, no account, no pip dependencies."
+        },
+        {
+            "author": "DropRouter",
+            "title": "DropRouter",
+            "id": "comfyui-droprouter",
+            "reference": "https://github.com/JaredStivala/comfyui-droprouter",
+            "files": [
+                "https://github.com/JaredStivala/comfyui-droprouter"
+            ],
+            "install_type": "git-clone",
+            "description": "Text, image and video from hosted models with one DropRouter API key. Five nodes: text (with images), image, edit image, video and image to video. The model menus are a live list, and each image or video has a price limit. Needs a DropRouter key: runs are paid from a prepaid balance."
+        },
+        {
+            "author": "AthrunChen",
+            "title": "Ainestra Cloud Multimodal Nodes for ComfyUI",
+            "id": "comfyui-ainestra-nodes",
+            "reference": "https://github.com/AthrunChen/comfyui-ainestra-nodes",
+            "files": [
+                "https://github.com/AthrunChen/comfyui-ainestra-nodes"
+            ],
+            "install_type": "git-clone",
+            "description": "Zero-dependency ComfyUI custom nodes for LLM prompt enhancement, OpenAI-compatible image generation (IMAGE tensor), pre-flight video cost estimation, async video rendering, and live public model pricing via Ainestra Cloud."
+        },
+        {
+            "author": "Imagera",
+            "title": "Imagera",
+            "reference": "https://github.com/alexadams6ix/comfyui-imagera",
+            "files": [
+                "https://github.com/alexadams6ix/comfyui-imagera"
+            ],
+            "install_type": "git-clone",
+            "description": "Nine nodes that run hosted picture, video, voice, music and 3D models through the Imagera API: Seedream, Seedance, HappyWan, Kling, FLUX, ElevenLabs and others. Each model shows its own settings, and every run has a price limit. Needs an API key: runs are paid, and a key of the type Test answers with sample files for free."
+        },
+        {
+            "author": "HotAPI",
+            "title": "HotAPI for ComfyUI (Seedance 2.6, Wan 3.0, Seedream 5.5)",
+            "reference": "https://github.com/Dikese411980/ComfyUI-HotAPI",
+            "files": [
+                "https://github.com/Dikese411980/ComfyUI-HotAPI"
+            ],
+            "install_type": "git-clone",
+            "description": "Pay-as-you-go API nodes for Seedance 2.6 T2V/I2V, Wan 3.0 Video, Wan 2.7 I2V, and Seedream 5.5 T2I/Edit with automatic image upload. Requires a HotAPI key."
+        },
+        {
+            "author": "SparkRay",
+            "title": "SparkRay Cloud Nodes (comfyui-sparkray)",
+            "id": "comfyui-sparkray",
+            "reference": "https://github.com/sparkray-ai/comfyui-sparkray",
+            "files": [
+                "https://github.com/sparkray-ai/comfyui-sparkray"
+            ],
+            "install_type": "git-clone",
+            "description": "Run hosted Seedance, Kling, Wan, MiniMax H3, FLUX, Nano Banana, GPT Image, and Suno models inside ComfyUI without local GPUs. Zero extra pip dependencies; quotes exact USD cost before every paid run and enforces a per-run spending limit. Requires a SparkRay API key."
+        },
+        {
+            "author": "lod-io",
+            "title": "ComfyUI CLōD Nodes",
+            "id": "clod",
+            "reference": "https://github.com/lod-io/comfyui-clod",
+            "files": [
+                "https://github.com/lod-io/comfyui-clod"
+            ],
+            "install_type": "git-clone",
+            "description": "Generate video and images through the CLōD API with one key: Seedance 2.5/2.6, Kling 4.0, MiniMax H3, Veo 3.1, LTX 2.5, Wan 3.0, FLUX.2, Seedream 5.5, GPT Image 2.6 and Nano Banana. Requires a CLōD API key."
+        },
+        {
+            "author": "magichourhq",
+            "title": "Magic Hour",
+            "id": "magic-hour",
+            "reference": "https://github.com/magichourhq/comfyui-magic-hour",
+            "files": [
+                "https://github.com/magichourhq/comfyui-magic-hour"
+            ],
+            "install_type": "git-clone",
+            "description": "Official Magic Hour nodes for video, image and voice: image to video, text to video, talking photo, lip sync, face swap, video translation, subtitles, image generation and editing, upscaling, background removal and text to speech. Cloud API: needs your own Magic Hour API key and spends Magic Hour credits; no local model or GPU."
+        },
+        {
+            "author": "lingozhi",
+            "title": "ComfyUI-Scenepond",
+            "id": "comfyui-scenepond",
+            "reference": "https://github.com/lingozhi/ComfyUI-Scenepond",
+            "files": [
+                "https://github.com/lingozhi/ComfyUI-Scenepond"
+            ],
+            "install_type": "git-clone",
+            "description": "Official ComfyUI video, keyframe image, and script-director nodes for Scenepond API: Seedance 2.5 voiced video, HappyWan 45s lip-sync long takes, 4K scene-preserving SKU retouch (Nano Banana 3, Seedream 5.5), free local IMAGE upload, and last_frame multi-shot chaining."
+        },
+        {
+            "author": "lonecatone23",
+            "title": "ComfyUI LC ModelBuilder Nodes",
+            "id": "ComfyUI_LC_ModelBuilder_nodes",
+            "reference": "https://github.com/lonecatone23/ComfyUI_LC_ModelBuilder_nodes",
+            "files": [
+                "https://github.com/lonecatone23/ComfyUI_LC_ModelBuilder_nodes"
+            ],
+            "install_type": "git-clone",
+            "description": "Model building: Krea 2 block merge, LoRA block scan, edit and merge, model quantize (fp8, int8, nvfp4, GGUF), checkpoint and LoRA savers, face variety scorer. Companion to LC123."
+        },
+        {
+            "author": "lonecatone23",
+            "title": "ComfyUI LC Vision Nodes",
+            "id": "ComfyUI_LC_Vision_nodes",
+            "reference": "https://github.com/lonecatone23/ComfyUI_LC_Vision_nodes",
+            "files": [
+                "https://github.com/lonecatone23/ComfyUI_LC_Vision_nodes"
+            ],
+            "install_type": "git-clone",
+            "description": "Qwen-VL GGUF vision nodes: captioning, prompt writing and multi-image reference in one call, with a loader that stays resident or unloads on demand. Includes the Vision Assistant sidebar. Companion to LC123."
+        },
+        {
+            "author": "lonecatone23",
+            "title": "ComfyUI LC MaskMaker Nodes",
+            "id": "ComfyUI_LC_MaskMaker_nodes",
+            "reference": "https://github.com/lonecatone23/ComfyUI_LC_MaskMaker_nodes",
+            "files": [
+                "https://github.com/lonecatone23/ComfyUI_LC_MaskMaker_nodes"
+            ],
+            "install_type": "git-clone",
+            "description": "Masks and detailing: Smart Detailer (SAM 3), Segment Anything, person masks, mask refine, background removal, outpaint, image blend, depth and normal maps, RelayVSR upscale. Models load on demand. Companion to LC123."
+        },
+        {
+            "author": "lonecatone23",
+            "title": "ComfyUI LC Audio_Video Nodes",
+            "id": "ComfyUI_LC_AV_nodes",
+            "reference": "https://github.com/lonecatone23/ComfyUI_LC_AV_nodes",
+            "files": [
+                "https://github.com/lonecatone23/ComfyUI_LC_AV_nodes"
+            ],
+            "install_type": "git-clone",
+            "description": "Video and audio nodes: load and save video, MiniMax H3 tools (extend, voice, face pass, color carry), audio EQ, volume, cleanup and leveling, AV pipe. Companion to LC123."
+        },
+        {
+            "author": "lonecatone23",
+            "title": "ComfyUI LC123 Nodes",
+            "id": "ComfyUI_LC123_nodes",
+            "reference": "https://github.com/lonecatone23/ComfyUI_LC123_nodes",
+            "files": [
+                "https://github.com/lonecatone23/ComfyUI_LC123_nodes"
+            ],
+            "install_type": "git-clone",
+            "description": "Workflow building blocks: model optimizer (picks the quant and speed-ups for your machine), sampler configure, sigma curves, prompt builder, image FX (skin, sharpen, tone and color match, lighting, film looks), pipes, switches, sliders and metadata saving."
+        },
+        {
+            "author": "Vovala14",
+            "title": "Jopa",
+            "id": "jopa",
+            "reference": "https://github.com/Vovala14/Jopa",
+            "files": [
+                "https://github.com/Vovala14/Jopa"
+            ],
+            "install_type": "git-clone",
+            "description": "Form-based image and video studio served at /jopa/ next to the regular ComfyUI editor. Import a workflow exported in API format, choose which inputs to show, and queue it on your own server. Includes prompt batches, LoRA stacking, character tags and a browser-local collection. Adds a page only: no nodes, models or pip packages."
+        },
+        {
             "author": "flatkey-ai",
             "title": "ComfyUI-Flatkey",
             "id": "comfyui-flatkey",
@@ -968,14 +1142,14 @@
         },
         {
             "author": "wyun100",
-            "title": "WanYou Video & Image API (Seedance 2.5, Wan 3.0, MiniMax H3, Kling 4.0, GPT-Image-2)",
+            "title": "WanYou Video & Image API (Seedance 2.5/2.6, Wan 3.0, MiniMax H3, Kling 4.5, GPT Image 2.6, Seedream 5.5)",
             "id": "comfyui-wanyou-api",
             "reference": "https://github.com/wyun100/ComfyUI-WanYou-API",
             "files": [
                 "https://github.com/wyun100/ComfyUI-WanYou-API"
             ],
             "install_type": "git-clone",
-            "description": "Unified AI video & image nodes via lxmone.xyz: Seedance 2.5 / 2.0 (即梦/豆包), Wan 3.0 (万相), MiniMax H3 (海螺), Kling 4.0 (可灵), Grok Video, GPT-Image-2 / GPT Image 2, Seedream 5.0 Pro, Nano Banana, live model catalog & shot chaining."
+            "description": "Unified AI video, image & audio nodes via lxmone.xyz: Seedance 2.5 / 2.6 (即梦/豆包), Wan 3.0 (万相), MiniMax H3 (海螺), Kling 4.5 (可灵), PixVerse v7, HappyWan, Grok Video, GPT Image 2.6, Seedream 5.5, Nano Banana 3, live model catalog & shot chaining."
         },
         {
             "author": "IA-gyz",
