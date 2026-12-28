@@ -1,6 +1,38 @@
 {
     "custom_nodes": [
         {
+            "author": "SuCicada",
+            "title": "ComfyUI Character Consistency Prompts",
+            "reference": "https://github.com/SuCicada/comfyui-character-consistency",
+            "files": [
+                "https://github.com/SuCicada/comfyui-character-consistency"
+            ],
+            "install_type": "git-clone",
+            "description": "Trait-locked anime character prompt nodes: define a character once, keep hair/eyes/outfit/accessories stable across generations. Danbooru and natural-language modes, weighted identity tags plus anti-drift negatives, no extra model or LLM needed."
+        },
+        {
+            "author": "Pipe5linger",
+            "title": "ComfyUI Dataset Workstation",
+            "id": "comfyui-dataset-workstation",
+            "reference": "https://github.com/Pipe5linger/ComfyUI-Dataset-Workstation",
+            "files": [
+                "https://github.com/Pipe5linger/ComfyUI-Dataset-Workstation"
+            ],
+            "install_type": "git-clone",
+            "description": "Model-agnostic ComfyUI custom-node suite, deterministic 5-tier 2,275-pose/wardrobe matrix sequencer, dual-channel prompt/caption compiler, CPU InsightFace biometric culling gate, and FastAPI Curation Studio (:8886) for building balanced character LoRA datasets (Flux, SDXL, Illustrious, Z-Image-Turbo)."
+        },
+        {
+            "author": "Cherry API",
+            "title": "Cherry API",
+            "id": "comfyui-cherry-api",
+            "reference": "https://github.com/baseco/comfyui-cherry-api",
+            "files": [
+                "https://github.com/baseco/comfyui-cherry-api"
+            ],
+            "install_type": "git-clone",
+            "description": "Run Zimage ($0.01/img up to 1536x1536), LTX text/image-to-video + video extension ($0.01/s SD, $0.02/s HD), Cherry Video V2 synced audio-video ($0.03/s SD, $0.06/s HD across 7 aspect ratios), and Qwen 3.8 prompt/chat nodes inside ComfyUI without local VRAM limits. Pure Python requests nodes with idempotent job retries and $0.00 billing on failed media runs."
+        },
+        {
             "author": "mskiller",
             "title": "Ziggart Nodes",
             "id": "ziggart-nodes",
