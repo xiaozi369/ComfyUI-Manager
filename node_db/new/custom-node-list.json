@@ -1,6 +1,115 @@
 {
     "custom_nodes": [
         {
+            "author": "Matchy Labs",
+            "title": "Matchy Enhance (AI Video Realism)",
+            "id": "comfyui-matchy-enhance",
+            "reference": "https://github.com/abcxz/comfyui-matchy-enhance",
+            "files": [
+                "https://github.com/abcxz/comfyui-matchy-enhance"
+            ],
+            "install_type": "git-clone",
+            "description": "Remove the plastic AI look frame-for-frame on Wan 2.2, LTX-2.5, HunyuanVideo, and Kling outputs inside ComfyUI (VAEDecode IMAGE frames or VHS_VideoCombine/MP4 files). Uses MATCHY_ENHANCE_KEY env var, HTTPS-only downloads, and atomic output writes via https://studio.matchylabs.xyz/enhance."
+        },
+        {
+            "author": "nytrek",
+            "title": "NodeSnitch",
+            "reference": "https://github.com/nytrek/nodesnitch",
+            "files": [
+                "https://github.com/nytrek/nodesnitch"
+            ],
+            "install_type": "git-clone",
+            "description": "A security tab for the sidebar. It shows what each extension does on your computer: the sites it contacts, the programs it runs, the files and passwords it opens, the packages it installs and the models that run code, with the line of code behind each thing. It only watches: it blocks nothing, makes no connections and has no dependencies."
+        },
+        {
+            "author": "Matchy Labs",
+            "title": "Wan 2.2 Cloud Generate (Matchy Labs)",
+            "id": "comfyui-wan22-cloud",
+            "reference": "https://github.com/abcxz/comfyui-wan22-cloud",
+            "files": [
+                "https://github.com/abcxz/comfyui-wan22-cloud"
+            ],
+            "install_type": "git-clone",
+            "description": "Zero-dependency ComfyUI node for cloud Wan 2.2 text-to-video (50 clips for $5, optional natural-camera LoRA, MATCHY_API_KEY env support) via https://studio.matchylabs.xyz, plus a local Wan 2.2 workflow."
+        },
+        {
+            "author": "Suprsonic",
+            "title": "ComfyUI-Suprsonic (Video Download, Transcripts, Watch, Ad Breakdown & Scrape)",
+            "id": "comfyui-suprsonic",
+            "reference": "https://github.com/founden-bot/ComfyUI-Suprsonic",
+            "files": [
+                "https://github.com/founden-bot/ComfyUI-Suprsonic"
+            ],
+            "install_type": "git-clone",
+            "description": "Five zero-dependency custom nodes for downloading YouTube, TikTok, Instagram Reels, Facebook, and X videos straight to ComfyUI input/, extracting transcripts and SRT subtitles, watching video frames, breaking down ads, and scraping webpages on cloud GPU servers (RunPod, Modal, Vast.ai, AWS) without datacenter IP blocks. Requires a Suprsonic API key (25 free credits, no card)."
+        },
+        {
+            "author": "API Canvas",
+            "title": "API Canvas (Cloud Multimodal Video, Image & Audio)",
+            "id": "comfyui-api-canvas",
+            "reference": "https://github.com/apicanvas-dev/comfyui-api-canvas",
+            "files": [
+                "https://github.com/apicanvas-dev/comfyui-api-canvas"
+            ],
+            "install_type": "git-clone",
+            "description": "Cloud multimodal AI nodes for 600+ text/image-to-video, 2K/4K video upscale, commercial image, and music/audio generation endpoints via API Canvas (https://apihuabu.cc/?lang=en). Features live route health discovery, direct ComfyUI IMAGE tensor upload, and instant 0-second auto-refund on failed or rejected jobs. Pay-as-you-go; requires an API Canvas key."
+        },
+        {
+            "author": "SUSSYEATING",
+            "title": "ComfyUI Janus ConvRot",
+            "id": "comfyui-janus-convrot",
+            "reference": "https://github.com/SUSSYEATING/ComfyUI-Janus-ConvRot",
+            "files": [
+                "https://github.com/SUSSYEATING/ComfyUI-Janus-ConvRot"
+            ],
+            "install_type": "git-clone",
+            "description": "ComfyUI custom nodes for DeepSeek Janus-1.3B and Janus-Pro with native ConvRot (INT8, INT6, INT4) and BF16 support, transformers 5.x compatibility, 384x384 T2I, KV-cached Image Understanding / VQA, and EN/ZH chat."
+        },
+        {
+            "author": "SUSSYEATING",
+            "title": "ComfyUI BAGEL ConvRot",
+            "id": "comfyui-bagel-convrot",
+            "reference": "https://github.com/SUSSYEATING/ComfyUI-BAGEL-ConvRot",
+            "files": [
+                "https://github.com/SUSSYEATING/ComfyUI-BAGEL-ConvRot"
+            ],
+            "install_type": "git-clone",
+            "description": "Native ComfyUI DynamicVRAM custom nodes for BAGEL-7B-MoT and BAGEL-7B-MoT-Turbo with ConvRot (INT8, INT6, INT4) and BF16 support across T2I, Image Edit, Multi-Ref, Understanding, and Interleaved modes."
+        },
+        {
+            "author": "SUSSYEATING",
+            "title": "ComfyUI Show-o",
+            "id": "comfyui-show-o",
+            "reference": "https://github.com/SUSSYEATING/ComfyUI-Show-o",
+            "files": [
+                "https://github.com/SUSSYEATING/ComfyUI-Show-o"
+            ],
+            "install_type": "git-clone",
+            "description": "ComfyUI custom nodes for Show-o (512x512 T2I, Inpaint, Extrapolate, Understanding) and Show-o2 (1.5B / 1.5B-HQ T2I & Understanding) with BF16 and native ConvRot (INT8, INT6, INT4) support."
+        },
+        {
+            "author": "SUSSYEATING",
+            "title": "ComfyUI Cosmos3",
+            "id": "comfyui-cosmos3",
+            "reference": "https://github.com/SUSSYEATING/ComfyUI-Cosmos3",
+            "files": [
+                "https://github.com/SUSSYEATING/ComfyUI-Cosmos3"
+            ],
+            "install_type": "git-clone",
+            "description": "ComfyUI custom nodes for NVIDIA Cosmos3 (Edge, Nano, Super) with native single-file ConvRot (INT8, INT6, INT4) support via comfy-kitchen and pure-PyTorch Cosmos3-Edge VLM Reasoning (<think> & VQA)."
+        },
+        {
+            "author": "SUSSYEATING",
+            "title": "ComfyUI GLM-Image",
+            "id": "comfyui-glm-image",
+            "reference": "https://github.com/SUSSYEATING/ComfyUI-GLM-Image",
+            "files": [
+                "https://github.com/SUSSYEATING/ComfyUI-GLM-Image"
+            ],
+            "install_type": "git-clone",
+            "description": "Native ComfyUI DynamicVRAM custom nodes for zai-org/GLM-Image and SUSSYEATING/GLM-Image-ConvRot (INT8, INT6, INT4 & BF16), supporting T2I, Image Edit, Multi-Subject/Style Transfer, and reusable AR Prior generation."
+        },
+        {
             "author": "SuCicada",
             "title": "ComfyUI Character Consistency Prompts",
             "reference": "https://github.com/SuCicada/comfyui-character-consistency",
